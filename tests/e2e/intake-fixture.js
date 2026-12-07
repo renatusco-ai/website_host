@@ -7,7 +7,6 @@ import { installDemoCursor } from './demo-cursor.js';
 
 const viewport = { width: 1440, height: 900 };
 const recordingsDir = new URL('../../demo-recordings/', import.meta.url);
-const staffLogo = fileURLToPath(new URL('../../public/brand/renatus-logo.svg', import.meta.url));
 
 export const test = base.extend({
   intake: async ({}, use) => {
@@ -50,13 +49,12 @@ export const test = base.extend({
 
   openDemo: async ({ browser, baseURL, actionTimeout }, use, testInfo) => {
     const recording = process.env.RECORD_DEMO === '1';
-    const { staffURL } = testInfo.config.metadata;
     let context;
     let page;
     let name;
 
     try {
-      await use(async (videoName, { staff = false } = {}) => {
+      await use(async videoName => {
         name = videoName;
         context = await browser.newContext({
           baseURL,
@@ -66,13 +64,8 @@ export const test = base.extend({
         });
         context.setDefaultTimeout(actionTimeout);
         if (recording) await context.addInitScript(installDemoCursor);
-        const staffOrigin = new URL(staffURL).origin;
-        await context.route(url => ![baseURL, staffOrigin].includes(url.origin), route => route.abort());
+        await context.route(url => url.origin !== baseURL, route => route.abort());
         await context.route('**/api/**', route => route.abort());
-        if (staff) {
-          await context.route(`${staffOrigin}/website_host/public/brand/renatus-logo.svg`,
-            route => route.fulfill({ path: staffLogo, contentType: 'image/svg+xml' }));
-        }
         page = await context.newPage();
         return {
           page,

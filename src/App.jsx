@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { Routes, Route, Navigate, Outlet, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import { ReactLenis } from 'lenis/react';
@@ -15,6 +16,8 @@ import LockeroomCaseStudy from './pages/LockeroomCaseStudy';
 import WhyCustom from './pages/WhyCustom';
 import About from './pages/About';
 import AppStoreIntake from './pages/AppStoreIntake';
+
+const RenatusStep2Intake = lazy(() => import('./pages/RenatusStep2Intake'));
 
 function MarketingLayout() {
   const location = useLocation();
@@ -35,7 +38,7 @@ function MarketingLayout() {
 export default function App() {
   const location = useLocation();
   const normalizedPath = location.pathname.replace(/\/+$/, '') || '/';
-  const isStandalone = normalizedPath === '/app-store-intake';
+  const isStandalone = normalizedPath === '/app-store-intake' || normalizedPath === '/renatus-step-2-intake';
 
   const routes = (
     <Routes location={location}>
@@ -55,6 +58,16 @@ export default function App() {
         element={
           <StandaloneLayout>
             <AppStoreIntake />
+          </StandaloneLayout>
+        }
+      />
+      <Route
+        path="/renatus-step-2-intake"
+        element={
+          <StandaloneLayout>
+            <Suspense fallback={<p role="status" className="mx-auto max-w-4xl px-4 py-6">Loading staff intake…</p>}>
+              <RenatusStep2Intake />
+            </Suspense>
           </StandaloneLayout>
         }
       />

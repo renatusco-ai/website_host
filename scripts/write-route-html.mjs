@@ -41,6 +41,11 @@ const UNLISTED_PAGES = [
     title: 'iOS App Store Onboarding Intake | Renatus',
     description: 'Share your business details, branding and app idea with Renatus before kickoff.',
   },
+  {
+    path: '/renatus-step-2-intake',
+    title: 'Renatus Step 2 Intake | Renatus',
+    description: 'Renatus staff access for App Store intake and submission preparation.',
+  },
 ];
 
 for (const page of UNLISTED_PAGES) {

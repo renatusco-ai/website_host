@@ -2,11 +2,7 @@ import { test, expect } from './intake-fixture.js';
 import { staffIntakeSample } from './staff-intake-sample.js';
 import { createMockStaffBackend } from './staff-api-mock.js';
 
-test.beforeEach(({}, testInfo) => {
-  if (!testInfo.config.metadata.staffDocsAvailable) {
-    throw new Error('The Renatus Intake spec requires the workspace docs/app-store-intake/ directory.');
-  }
-});
+const staffPath = '/renatus-step-2-intake';
 
 async function openField(page, name) {
   await page.getByRole('button', { name: 'Full field checklist', exact: true }).click();
@@ -56,12 +52,9 @@ async function captureNamedFields(page) {
     ])));
 }
 
-async function createStaffPage(browser, baseURL, staffURL, backend, { defaultToken = null } = {}) {
+async function createStaffPage(browser, baseURL, backend, { defaultToken = null } = {}) {
   const context = await browser.newContext({ baseURL });
-  const staffOrigin = new URL(staffURL).origin;
-  await context.route(url => ![baseURL, staffOrigin].includes(url.origin), route => route.abort());
-  await context.route('**/website_host/public/brand/renatus-logo.svg',
-    route => route.continue({ url: `${baseURL}/brand/renatus-logo.svg` }));
+  await context.route(url => url.origin !== baseURL, route => route.abort());
   await backend.install(context, { defaultToken });
   const page = await context.newPage();
   return { context, page };
@@ -74,7 +67,7 @@ async function signInStaff(page, email = 'staff@renatusco.com', password = 'staf
   await expect(page.getByText(`Signed in as ${email}`)).toBeVisible();
 }
 
-test('staff fills and restores every intake field, then checks the handoff summary', async ({ browser, baseURL, intake, openDemo }, testInfo) => {
+test('staff fills and restores every intake field, then checks the handoff summary', async ({ browser, baseURL, intake, openDemo }) => {
   const recording = process.env.RECORD_DEMO === '1';
   if (recording) test.setTimeout(240_000);
 
@@ -84,7 +77,7 @@ test('staff fills and restores every intake field, then checks the handoff summa
   backend.addSubmission(reference, client, logo);
   const originalClientAnswers = structuredClone(backend.rows.get(reference).handoff.answers);
 
-  const { page, clickOptions, pause } = await openDemo('intake-step-2', { staff: true });
+  const { page, clickOptions, pause } = await openDemo('intake-step-2');
   await backend.install(page, { defaultToken: 'mock-staff-token-1' });
   const heading = name => page.getByRole('heading', { name, exact: true });
   const button = name => page.getByRole('button', { name, exact: true });
@@ -186,7 +179,7 @@ test('staff fills and restores every intake field, then checks the handoff summa
     }
   }
 
-  await page.goto(testInfo.config.metadata.staffURL);
+  await page.goto(staffPath);
   await expect(heading('Renatus Step 2 intake')).toBeVisible();
   await expect(page.getByText('Signed in as staff@renatusco.com')).toBeVisible();
   Object.assign(expected, await captureNamedFields(page));
@@ -314,9 +307,9 @@ test('staff fills and restores every intake field, then checks the handoff summa
 
   if (!recording) {
     // Reopen in a fresh browser context (no sessionStorage) and verify all fields restore from Supabase
-    const fresh = await createStaffPage(browser, baseURL, testInfo.config.metadata.staffURL, backend);
+    const fresh = await createStaffPage(browser, baseURL, backend);
     try {
-      await fresh.page.goto(testInfo.config.metadata.staffURL);
+      await fresh.page.goto(staffPath);
       await signInStaff(fresh.page);
       await fresh.page.getByLabel('Intake reference', { exact: true }).fill(reference);
       await fresh.page.getByRole('button', { name: 'Open intake', exact: true }).click();
@@ -336,10 +329,9 @@ test('staff fills and restores every intake field, then checks the handoff summa
   }
 });
 
-test('staff saves incomplete drafts from each of the 5 stages (including hidden values and repeatable records) and reopens in a fresh browser', async ({ browser, baseURL, intake }, testInfo) => {
+test('staff saves incomplete drafts from each of the 5 stages (including hidden values and repeatable records) and reopens in a fresh browser', async ({ browser, baseURL, intake }) => {
   const backend = createMockStaffBackend();
   backend.addSubmission(intake.reference, intake.client, intake.logo);
-  const staffURL = testInfo.config.metadata.staffURL;
 
   const entries = [
     ['kickoff', 'Renatus owner', intake.staff.owner],
@@ -350,9 +342,9 @@ test('staff saves incomplete drafts from each of the 5 stages (including hidden 
   ];
 
   for (const [index, [stage, label, value]] of entries.entries()) {
-    const session = await createStaffPage(browser, baseURL, staffURL, backend);
+    const session = await createStaffPage(browser, baseURL, backend);
     try {
-      await session.page.goto(staffURL);
+      await session.page.goto(staffPath);
       await signInStaff(session.page);
       await session.page.getByLabel('Intake reference', { exact: true }).fill(intake.reference);
       await session.page.getByRole('button', { name: 'Open intake', exact: true }).click();
@@ -398,9 +390,9 @@ test('staff saves incomplete drafts from each of the 5 stages (including hidden 
     }
 
     // Reopen in a completely fresh browser context (no sessionStorage) and verify stage + all values
-    const reopen = await createStaffPage(browser, baseURL, staffURL, backend);
+    const reopen = await createStaffPage(browser, baseURL, backend);
     try {
-      await reopen.page.goto(staffURL);
+      await reopen.page.goto(staffPath);
       await signInStaff(reopen.page);
       await reopen.page.getByLabel('Intake reference', { exact: true }).fill(intake.reference);
       await reopen.page.getByRole('button', { name: 'Open intake', exact: true }).click();
@@ -431,7 +423,7 @@ test('staff saves incomplete drafts from each of the 5 stages (including hidden 
   }
 });
 
-test('two references load independent drafts, preserve Step 1 handoff, and handle invalid references and failed saves', async ({ browser, baseURL, intake }, testInfo) => {
+test('two references load independent drafts, preserve Step 1 handoff, and handle invalid references and failed saves', async ({ browser, baseURL, intake }) => {
   const refA = intake.reference;
   const refB = '22222222-3333-4444-8555-666666666666';
   const clientB = {
@@ -446,10 +438,9 @@ test('two references load independent drafts, preserve Step 1 handoff, and handl
   backend.addSubmission(refB, clientB);
   const originalClientA = structuredClone(backend.rows.get(refA).handoff);
 
-  const staffURL = testInfo.config.metadata.staffURL;
-  const { context, page } = await createStaffPage(browser, baseURL, staffURL, backend);
+  const { context, page } = await createStaffPage(browser, baseURL, backend);
   try {
-    await page.goto(staffURL);
+    await page.goto(staffPath);
     await signInStaff(page);
 
     // Invalid reference format (400) and nonexistent UUID (404)
@@ -502,7 +493,7 @@ test('two references load independent drafts, preserve Step 1 handoff, and handl
   }
 });
 
-test('local legacy draft recovery offers review before syncing into an empty draft and loads server version when both have work', async ({ browser, baseURL, intake }, testInfo) => {
+test('local legacy draft recovery offers review before syncing into an empty draft and loads server version when both have work', async ({ browser, baseURL, intake }) => {
   const refEmpty = intake.reference;
   const refBoth = '33333333-4444-4555-8666-777777777777';
   const backend = createMockStaffBackend();
@@ -525,10 +516,9 @@ test('local legacy draft recovery offers review before syncing into an empty dra
     questions: [],
   };
 
-  const staffURL = testInfo.config.metadata.staffURL;
-  const { context, page } = await createStaffPage(browser, baseURL, staffURL, backend);
+  const { context, page } = await createStaffPage(browser, baseURL, backend);
   try {
-    await page.goto(staffURL);
+    await page.goto(staffPath);
     await page.evaluate(({ refEmpty, refBoth }) => {
       sessionStorage.setItem('renatus-step2-wizard', JSON.stringify({
         lastReference: refEmpty,
@@ -596,45 +586,58 @@ test('local legacy draft recovery offers review before syncing into an empty dra
   }
 });
 
-test('unauthenticated/unauthorized access is blocked and concurrent edits detect revision conflicts without overwriting newer work', async ({ browser, baseURL, intake }, testInfo) => {
+test('unauthenticated/unauthorized access is blocked and concurrent edits detect revision conflicts without overwriting newer work', async ({ browser, baseURL, intake }) => {
   const ref = intake.reference;
   const backend = createMockStaffBackend();
   backend.addSubmission(ref, intake.client);
-  const staffURL = testInfo.config.metadata.staffURL;
 
   // 1. Unauthenticated and unauthorized attempts
-  const unauth = await createStaffPage(browser, baseURL, staffURL, backend);
+  const unauth = await createStaffPage(browser, baseURL, backend);
   try {
-    await unauth.page.goto(staffURL);
-    await unauth.page.getByLabel('Intake reference', { exact: true }).fill(ref);
-    await unauth.page.getByRole('button', { name: 'Open intake', exact: true }).click();
-    await expect(unauth.page.locator('#reference-error')).toContainText('Sign in with a Renatus staff account');
+    await unauth.page.goto(`${staffPath}?reference=${ref}#metadata-panel`);
+    await expect(unauth.page.getByRole('button', { name: 'Sign in', exact: true })).toBeVisible();
+    await expect(unauth.page.locator('#step-2')).toBeHidden();
+    await expect(unauth.page.locator('#metadata-panel')).toBeHidden();
+    const denied = await unauth.page.evaluate(async reference => {
+      const read = await fetch('/api/app-store-intake/staff?reference=' + reference);
+      const write = await fetch('/api/app-store-intake/staff', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ reference, expectedRevision: 0, staffDraft: {} }),
+      });
+      return [read.status, write.status];
+    }, ref);
+    expect(denied).toEqual([401, 401]);
 
-    await unauth.page.getByLabel('Renatus owner', { exact: true }).fill('Unsaved Edit');
-    await unauth.page.getByRole('button', { name: 'Save', exact: true }).click();
-    await expect(unauth.page.locator('#save-feedback-banner')).toContainText('Sign in with a Renatus staff account');
-    await expect(unauth.page.getByLabel('Renatus owner', { exact: true })).toHaveValue('Unsaved Edit');
-
-    // Attempt sign-in with an authenticated non-staff account -> 403 rejected
     await unauth.page.getByLabel('Staff email', { exact: true }).fill('unauthorized@example.test');
     await unauth.page.getByLabel('Password', { exact: true }).fill('user-password');
     await unauth.page.getByRole('button', { name: 'Sign in', exact: true }).click();
     await expect(unauth.page.locator('#staff-auth-error')).toContainText('not authorized');
+    await expect(unauth.page.locator('#step-2')).toBeHidden();
+
+    await signInStaff(unauth.page);
+    await expect(unauth.page.getByRole('heading', { name: 'App Store field checklist' })).toBeVisible();
+    await expect(unauth.page.locator('#project-name')).toHaveValue(intake.client.appName);
+    await unauth.page.getByRole('button', { name: 'Sign out', exact: true }).click();
+    await expect(unauth.page.getByText('Signed out.', { exact: true })).toBeVisible();
+    await expect(unauth.page.locator('#step-2')).toBeHidden();
+    await expect(unauth.page.locator('#project-name')).toHaveValue('');
+    await expect(unauth.page.locator('#client-submission-list')).toBeEmpty();
   } finally {
     await unauth.context.close();
   }
 
   // 2. Concurrent edits across two staff browser contexts
-  const tabA = await createStaffPage(browser, baseURL, staffURL, backend);
-  const tabB = await createStaffPage(browser, baseURL, staffURL, backend);
+  const tabA = await createStaffPage(browser, baseURL, backend);
+  const tabB = await createStaffPage(browser, baseURL, backend);
   try {
-    await tabA.page.goto(staffURL);
+    await tabA.page.goto(staffPath);
     await signInStaff(tabA.page, 'staff@renatusco.com', 'staff-password');
     await tabA.page.getByLabel('Intake reference', { exact: true }).fill(ref);
     await tabA.page.getByRole('button', { name: 'Open intake', exact: true }).click();
     await expect(tabA.page.locator('#revision-meta')).toContainText('revision 0');
 
-    await tabB.page.goto(staffURL);
+    await tabB.page.goto(staffPath);
     await signInStaff(tabB.page, 'staff2@renatusco.com', 'staff-password-2');
     await tabB.page.getByLabel('Intake reference', { exact: true }).fill(ref);
     await tabB.page.getByRole('button', { name: 'Open intake', exact: true }).click();
@@ -669,11 +672,11 @@ test('unauthenticated/unauthorized access is blocked and concurrent edits detect
   }
 });
 
-test('older draft notes carry into Other and None clears competing choices', async ({ page, baseURL }, testInfo) => {
+test('older draft notes carry into Other and None clears competing choices', async ({ page }) => {
   await page.route('https://**', route => route.abort());
-  await page.route('**/api/**', route => route.fulfill({ status: 401, json: { authenticated: false } }));
-  await page.route('**/website_host/public/brand/renatus-logo.svg', route => route.continue({ url: `${baseURL}/brand/renatus-logo.svg` }));
-  await page.goto(testInfo.config.metadata.staffURL);
+  const backend = createMockStaffBackend();
+  await backend.install(page, { defaultToken: 'mock-staff-token-1' });
+  await page.goto(staffPath);
   await page.evaluate(() => {
     const reference = 'legacy-staff-draft';
     sessionStorage.setItem('renatus-step2-wizard', JSON.stringify({
@@ -757,12 +760,12 @@ test('older draft notes carry into Other and None clears competing choices', asy
   await expect(blockers.getByText('Confirm which account owns release access.')).toBeVisible();
 });
 
-test('shared targets and provider choices are operable on mobile', async ({ page, baseURL }, testInfo) => {
+test('shared targets and provider choices are operable on mobile', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.route('https://**', route => route.abort());
-  await page.route('**/api/**', route => route.fulfill({ status: 401, json: { authenticated: false } }));
-  await page.route('**/website_host/public/brand/renatus-logo.svg', route => route.continue({ url: `${baseURL}/brand/renatus-logo.svg` }));
-  await page.goto(testInfo.config.metadata.staffURL);
+  const backend = createMockStaffBackend();
+  await backend.install(page, { defaultToken: 'mock-staff-token-1' });
+  await page.goto(staffPath);
 
   await openField(page, 'Target Devices');
   const targets = page.getByRole('group', { name: 'Targets', exact: true });
