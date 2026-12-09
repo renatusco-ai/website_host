@@ -1,8 +1,24 @@
 {
   "cleanUrls": true,
+  "headers": [
+    {
+      "source": "/app-store-intake",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/renatus-step-2-intake",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    }
+  ],
   "redirects": [
     { "source": "/privacy-policy", "destination": "/privacy", "statusCode": 308 },
     { "source": "/work", "destination": "/portfolio", "permanent": true }
   ],
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "rewrites": [
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
+  ]
 }
