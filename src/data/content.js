@@ -5,6 +5,64 @@ export const LEGAL_LINE = 'Renatus Pty Ltd, Sydney, Australia. ABN 66 665 657 34
 export const DISAMBIGUATION =
   'Renatus Pty Ltd (renatusco.com) is not affiliated with the company at renatus.ai.';
 
+/** In-page target for the privacy note on AI and automated decisions. */
+export const AI_DECISIONS_ANCHOR = 'ai-and-automated-decisions';
+
+/**
+ * Plain-English note on AI and automated decisions.
+ * Unconfirmed lines are TodoMark text, not facts.
+ * This note is best practice. It is not a legal requirement for Renatus.
+ */
+export const AI_DECISIONS = {
+  heading: 'How we use AI and automated decisions',
+  intro:
+    'We want you to know where AI and automated tools are used, both in how Renatus runs and in the systems we build for clients.',
+  leadAddition: 'It also explains where we use AI.',
+  trustHeading: 'AI and automated decisions',
+  trustLead:
+    'How we use AI, and how the systems we build for clients handle automated decisions, is explained on our privacy page.',
+  trustLink: 'Read how we use AI and automated decisions',
+  enquiryHeading: 'When you send us an enquiry',
+  enquiryChoiceTodo: 'confirm which is true, then keep one paragraph',
+  enquiryOptionA:
+    'People at Renatus read and reply to your enquiry. We do not use a computer program to score, rank or decide anything about you based on it.',
+  enquiryToolTodo: 'kind of tool, e.g. an AI assistant',
+  enquiryDoesTodo: 'what it does, e.g. summarise or sort enquiries',
+  enquiryFieldsTodo: 'which fields from What we collect',
+  enquiryPersonSentence: 'A person at Renatus makes the decision about whether and how to reply.',
+  enquiryPersonTodo: 'confirm the last sentence is true in practice.',
+  ownWorkHeading: 'How we use AI in our own work',
+  ownWorkToolsTodo:
+    'list the kinds of AI tools actually used, e.g. drafting, research, coding, internal assistants',
+  personalInfoTodo: 'confirm policy on personal information in AI tools, keep one',
+  personalInfoOption1:
+    'We do not enter personal information from enquiries or from client systems into public AI tools.',
+  personalInfoOption2Todo:
+    'describe what is actually done and which providers, with country if known',
+  noDecisions:
+    "We do not use AI to make decisions about people's access to services, pricing, employment or credit.",
+  noDecisionsTodo: 'confirm, including hiring or contractor screening; delete if not accurate',
+  clientHeading: 'Systems we build for clients',
+  clientIntro:
+    "When we build a system for a client, the client is the business that decides how it is used and is responsible for its customers' and staff members' information. Where a system we build makes or helps make decisions about people, we aim to tell the client in plain terms:",
+  clientBullets: [
+    'what kinds of personal information the system uses;',
+    'which kinds of decisions it makes by itself, and which kinds it only informs or recommends;',
+    'where a person at the client stays in charge, and how a decision can be reviewed or overridden.',
+  ],
+  clientPolicy: 'The client can then describe this in its own privacy policy.',
+  clientPolicyTodo:
+    'confirm this is current or committed practice; do not describe a process that does not exist',
+  oversight:
+    "Human review does not on its own remove a client's duty to be open about automated decisions. We design for real oversight, not a rubber stamp.",
+  oversightTodo:
+    'confirm oversight features that actually exist in the Renatus build template (approval steps, audit logs, override), or leave this sentence out',
+  questionsHeading: 'Questions, or a request to talk to a person',
+  questionsBeforeEmail:
+    'If you have a question about how a Renatus-built system was used to make a decision about you, ask the business you dealt with first, because it is responsible for that decision. You can also contact us at',
+  questionsAfterEmail: 'and we will point you to the right business and help where we can.',
+};
+
 // TODO(shaun): paste the Google Calendar appointment-schedule URL. Leave this empty until the link exists.
 export const GOOGLE_BOOKING_URL = '';
 

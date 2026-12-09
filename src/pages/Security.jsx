@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { STORY_PAGE_TRANSITION, StoryHero } from '../components/SiteStory';
 import TodoMark from '../components/TodoMark';
+import { AI_DECISIONS_ANCHOR } from '../data/content';
 
 export default function Security() {
   return (
@@ -47,6 +48,9 @@ export default function Security() {
             {' covers hosting, enquiry handling, and the unconfirmed client-product data notes. '}
             <Link to="/privacy">Privacy</Link>
             {' covers what an enquiry collects.'}
+          </p>
+          <p>
+            <Link to={`/privacy#${AI_DECISIONS_ANCHOR}`}>How we use AI and automated decisions</Link>
           </p>
         </div>
       </section>

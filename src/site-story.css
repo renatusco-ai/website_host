@@ -1947,6 +1947,20 @@
   margin-top: 0;
 }
 
+.legal-copy h3 {
+  margin: 1.75rem 0 0.6rem;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.legal-copy h2[id] {
+  scroll-margin-top: 6.5rem;
+}
+
 .legal-copy p,
 .legal-copy li {
   color: var(--color-ink);

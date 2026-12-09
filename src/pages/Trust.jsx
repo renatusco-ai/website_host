@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { STORY_PAGE_TRANSITION, StoryHero } from '../components/SiteStory';
 import TodoMark from '../components/TodoMark';
-import { DISAMBIGUATION, ENTITY_PLACE } from '../data/content';
+import { AI_DECISIONS, AI_DECISIONS_ANCHOR, DISAMBIGUATION, ENTITY_PLACE } from '../data/content';
 
 export default function Trust() {
   return (
@@ -60,6 +60,12 @@ export default function Trust() {
             <Link to="/contact">Send an enquiry</Link>
             {' · '}
             <Link to="/privacy">How enquiry data is handled</Link>
+          </p>
+
+          <h2>{AI_DECISIONS.trustHeading}</h2>
+          <p>{AI_DECISIONS.trustLead}</p>
+          <p>
+            <Link to={`/privacy#${AI_DECISIONS_ANCHOR}`}>{AI_DECISIONS.trustLink}</Link>
           </p>
 
           <h2>Certifications</h2>

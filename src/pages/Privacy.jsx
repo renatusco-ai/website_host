@@ -2,7 +2,10 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { STORY_PAGE_TRANSITION, StoryHero } from '../components/SiteStory';
 import TodoMark from '../components/TodoMark';
-import { CONTACT_EMAIL, DISAMBIGUATION, LEGAL_LINE } from '../data/content';
+import { AI_DECISIONS, AI_DECISIONS_ANCHOR, CONTACT_EMAIL, DISAMBIGUATION, LEGAL_LINE } from '../data/content';
+
+const PRIVACY_LEAD =
+  'This note covers enquiry data sent through the contact form on this marketing site. It is not a description of data inside a client product.';
 
 export default function Privacy() {
   return (
@@ -15,7 +18,7 @@ export default function Privacy() {
             A plain-English <em>privacy note.</em>
           </>
         }
-        lead="This note covers enquiry data sent through the contact form on this marketing site. It is not a description of data inside a client product."
+        lead={`${PRIVACY_LEAD} ${AI_DECISIONS.leadAddition}`}
       />
 
       <section className="site-story-section site-story-section--paper">
@@ -51,6 +54,69 @@ export default function Privacy() {
             The enquiry form is handled by a serverless function in Vercel&apos;s iad1 region (US East). Static pages for visitors in Australia are served from Sydney (syd1). Function compute is not hosted in Australia.
           </p>
 
+          {/* Best-practice note for readers. It does not say Renatus or a client meets a legal test. */}
+          <h2 id={AI_DECISIONS_ANCHOR}>{AI_DECISIONS.heading}</h2>
+          <p>{AI_DECISIONS.intro}</p>
+
+          <h3>{AI_DECISIONS.enquiryHeading}</h3>
+          {/* TODO(shaun): confirm which is true, then keep one paragraph. */}
+          <p>
+            <TodoMark>{AI_DECISIONS.enquiryChoiceTodo}</TodoMark>
+          </p>
+          <p>Option A. {AI_DECISIONS.enquiryOptionA}</p>
+          {/* TODO(shaun): confirm the tool, what it does, which enquiry fields it uses, and that a person decides the reply. */}
+          <p>
+            Option B. We use <TodoMark>{AI_DECISIONS.enquiryToolTodo}</TodoMark>
+            {' to '}
+            <TodoMark>{AI_DECISIONS.enquiryDoesTodo}</TodoMark>
+            {'. It uses '}
+            <TodoMark>{AI_DECISIONS.enquiryFieldsTodo}</TodoMark>
+            {'. '}
+            {AI_DECISIONS.enquiryPersonSentence}{' '}
+            <TodoMark>{AI_DECISIONS.enquiryPersonTodo}</TodoMark>
+          </p>
+
+          <h3>{AI_DECISIONS.ownWorkHeading}</h3>
+          {/* TODO(shaun): list the kinds of AI tools actually used, e.g. drafting, research, coding, internal assistants. */}
+          <p>
+            We use AI tools in our work, including <TodoMark>{AI_DECISIONS.ownWorkToolsTodo}</TodoMark>.
+          </p>
+          {/* TODO(shaun): confirm policy on personal information in AI tools, keep one. */}
+          <p>
+            <TodoMark>{AI_DECISIONS.personalInfoTodo}</TodoMark>
+          </p>
+          <p>Option 1. {AI_DECISIONS.personalInfoOption1}</p>
+          <p>
+            Option 2. <TodoMark>{AI_DECISIONS.personalInfoOption2Todo}</TodoMark>
+          </p>
+          {/* TODO(shaun): confirm, including hiring or contractor screening; delete if not accurate. */}
+          <p>
+            {AI_DECISIONS.noDecisions} <TodoMark>{AI_DECISIONS.noDecisionsTodo}</TodoMark>
+          </p>
+
+          <h3>{AI_DECISIONS.clientHeading}</h3>
+          <p>{AI_DECISIONS.clientIntro}</p>
+          <ul>
+            {AI_DECISIONS.clientBullets.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+          {/* TODO(shaun): confirm this is current or committed practice; do not describe a process that does not exist. */}
+          <p>
+            {AI_DECISIONS.clientPolicy} <TodoMark>{AI_DECISIONS.clientPolicyTodo}</TodoMark>
+          </p>
+          {/* TODO(shaun): confirm oversight features that actually exist in the Renatus build template (approval steps, audit logs, override), or leave this sentence out. */}
+          <p>
+            {AI_DECISIONS.oversight} <TodoMark>{AI_DECISIONS.oversightTodo}</TodoMark>
+          </p>
+
+          <h3>{AI_DECISIONS.questionsHeading}</h3>
+          <p>
+            {AI_DECISIONS.questionsBeforeEmail}{' '}
+            <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>{' '}
+            {AI_DECISIONS.questionsAfterEmail}
+          </p>
+
           <h2>How long, and overseas disclosure</h2>
           {/* TODO(shaun): confirm the retention period for enquiry records. */}
           <p>
@@ -68,6 +134,8 @@ export default function Privacy() {
           </p>
           <p>
             <Link to="/trust">Trust</Link>
+            {' · '}
+            <Link to={`/privacy#${AI_DECISIONS_ANCHOR}`}>{AI_DECISIONS.heading}</Link>
             {' · '}
             <Link to="/contact">Contact</Link>
           </p>
