@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/write-route-html.mjs",
+    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/write-route-html.mjs",
     "preview": "vite preview",
+    "test": "node --test api/*.test.js scripts/*.test.js",
     "process-portfolio": "node scripts/process-portfolio-images.mjs",
     "process-logos": "node scripts/process-client-logos.mjs"
   },
