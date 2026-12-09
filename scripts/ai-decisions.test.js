@@ -10,6 +10,15 @@ const { render } = await import(pathToFileURL(join(root, 'dist-ssr/entry-server.
 
 const href = `/privacy#${AI_DECISIONS_ANCHOR}`;
 
+const REMOVED = [
+  'We do not use a computer program to score, rank or decide anything about you',
+  "We do not use AI to make decisions about people's access to services, pricing, employment or credit",
+  'Human review does not on its own remove',
+  'We design for real oversight, not a rubber stamp',
+  'we aim to tell the client',
+  'the client is the business that decides',
+];
+
 function assertPrivacySection(html, label) {
   assert.match(
     html,
@@ -18,16 +27,20 @@ function assertPrivacySection(html, label) {
   );
   assert.match(html, /<h3>When you send us an enquiry<\/h3>/, `${label} is missing the enquiry heading`);
   assert.match(html, /<h3>How we use AI in our own work<\/h3>/, `${label} is missing the own-work heading`);
+  assert.match(html, /<h3>Businesses we contact<\/h3>/, `${label} is missing the outreach heading`);
   assert.match(html, /<h3>Systems we build for clients<\/h3>/, `${label} is missing the client heading`);
-  assert.match(
-    html,
-    /<h3>Questions, or a request to talk to a person<\/h3>/,
-    `${label} is missing the questions heading`,
-  );
+  assert.match(html, /<h3>Questions about a decision<\/h3>/, `${label} is missing the questions heading`);
   assert.ok(html.includes(AI_DECISIONS.intro), `${label} is missing the section introduction`);
+  assert.ok(html.includes('Last reviewed'), `${label} is missing the last-reviewed line`);
+  assert.ok(html.includes('enquiries sent through this website'), `${label} is missing the page scope`);
   assert.ok(html.includes('It also explains where we use AI.'), `${label} is missing the lead sentence`);
-  assert.ok(html.includes('Option A.'), `${label} is missing enquiry option A`);
-  assert.ok(html.includes('Option B.'), `${label} is missing enquiry option B`);
+  assert.ok(
+    html.includes('It is not a description of data inside a client product.'),
+    `${label} is missing the client-product limit`,
+  );
+  for (const sentence of REMOVED) {
+    assert.equal(html.includes(sentence), false, `${label} still contains: ${sentence}`);
+  }
 }
 
 function assertTrustLink(html, label) {

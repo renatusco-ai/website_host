@@ -5,7 +5,7 @@ import TodoMark from '../components/TodoMark';
 import { AI_DECISIONS, AI_DECISIONS_ANCHOR, CONTACT_EMAIL, DISAMBIGUATION, LEGAL_LINE } from '../data/content';
 
 const PRIVACY_LEAD =
-  'This note covers enquiry data sent through the contact form on this marketing site. It is not a description of data inside a client product.';
+  'This note covers enquiries sent through this website. It is not a description of data inside a client product.';
 
 export default function Privacy() {
   return (
@@ -54,60 +54,66 @@ export default function Privacy() {
             The enquiry form is handled by a serverless function in Vercel&apos;s iad1 region (US East). Static pages for visitors in Australia are served from Sydney (syd1). Function compute is not hosted in Australia.
           </p>
 
-          {/* Best-practice note for readers. It does not say Renatus or a client meets a legal test. */}
           <h2 id={AI_DECISIONS_ANCHOR}>{AI_DECISIONS.heading}</h2>
-          <p>{AI_DECISIONS.intro}</p>
+          <p>
+            {AI_DECISIONS.intro} Last reviewed {/* TODO(shaun): date */}
+            <TodoMark>{AI_DECISIONS.lastReviewedTodo}</TodoMark>.
+          </p>
 
           <h3>{AI_DECISIONS.enquiryHeading}</h3>
-          {/* TODO(shaun): confirm which is true, then keep one paragraph. */}
+          {/* TODO(shaun): keep ONE paragraph, after checking how enquiries are really handled today. */}
           <p>
             <TodoMark>{AI_DECISIONS.enquiryChoiceTodo}</TodoMark>
           </p>
-          <p>Option A. {AI_DECISIONS.enquiryOptionA}</p>
-          {/* TODO(shaun): confirm the tool, what it does, which enquiry fields it uses, and that a person decides the reply. */}
+          <p>Option A (no AI or automated scoring touches enquiries). {AI_DECISIONS.enquiryOptionA}</p>
           <p>
-            Option B. We use <TodoMark>{AI_DECISIONS.enquiryToolTodo}</TodoMark>
+            Option B (AI or automation is used). We use {/* TODO(shaun): kind of tool */}
+            <TodoMark>{AI_DECISIONS.enquiryToolTodo}</TodoMark>
             {' to '}
+            {/* TODO(shaun): what it does */}
             <TodoMark>{AI_DECISIONS.enquiryDoesTodo}</TodoMark>
             {'. It uses '}
+            {/* TODO(shaun): which fields */}
             <TodoMark>{AI_DECISIONS.enquiryFieldsTodo}</TodoMark>
             {'. '}
             {AI_DECISIONS.enquiryPersonSentence}{' '}
+            {/* TODO(shaun): delete this sentence unless it is true in practice. */}
             <TodoMark>{AI_DECISIONS.enquiryPersonTodo}</TodoMark>
           </p>
 
           <h3>{AI_DECISIONS.ownWorkHeading}</h3>
-          {/* TODO(shaun): list the kinds of AI tools actually used, e.g. drafting, research, coding, internal assistants. */}
+          {/* TODO(shaun): list only kinds of tools actually used. */}
           <p>
-            We use AI tools in our work, including <TodoMark>{AI_DECISIONS.ownWorkToolsTodo}</TodoMark>.
+            We use AI tools in our work, including <TodoMark>{AI_DECISIONS.ownWorkToolsTodo}</TodoMark>
           </p>
-          {/* TODO(shaun): confirm policy on personal information in AI tools, keep one. */}
+          {/* TODO(shaun): keep only a sentence that is true and written down as a rule. Example: "Our rule is not to enter personal information from enquiries or client systems into public AI tools." */}
           <p>
-            <TodoMark>{AI_DECISIONS.personalInfoTodo}</TodoMark>
+            <TodoMark>{AI_DECISIONS.ownWorkRuleTodo}</TodoMark>
           </p>
-          <p>Option 1. {AI_DECISIONS.personalInfoOption1}</p>
+
+          <h3>{AI_DECISIONS.outreachHeading}</h3>
+          {/* TODO(shaun): publish this section only if outreach happens; adjust to the real sources. */}
           <p>
-            Option 2. <TodoMark>{AI_DECISIONS.personalInfoOption2Todo}</TodoMark>
+            <TodoMark>{AI_DECISIONS.outreachPublishTodo}</TodoMark>
           </p>
-          {/* TODO(shaun): confirm, including hiring or contractor screening; delete if not accurate. */}
           <p>
-            {AI_DECISIONS.noDecisions} <TodoMark>{AI_DECISIONS.noDecisionsTodo}</TodoMark>
+            We research businesses that might benefit from our work, using {/* TODO(shaun): public sources and, if true, commercial data providers */}
+            <TodoMark>{AI_DECISIONS.outreachSourcesTodo}</TodoMark>
+            {'. We '}
+            {/* TODO(shaun): use AI to help prioritise which businesses to contact / delete if not true */}
+            <TodoMark>{AI_DECISIONS.outreachAiTodo}</TodoMark>
+            {'. '}
+            {AI_DECISIONS.outreachBodyAfter}{' '}
+            <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
           </p>
 
           <h3>{AI_DECISIONS.clientHeading}</h3>
-          <p>{AI_DECISIONS.clientIntro}</p>
-          <ul>
-            {AI_DECISIONS.clientBullets.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-          {/* TODO(shaun): confirm this is current or committed practice; do not describe a process that does not exist. */}
           <p>
-            {AI_DECISIONS.clientPolicy} <TodoMark>{AI_DECISIONS.clientPolicyTodo}</TodoMark>
-          </p>
-          {/* TODO(shaun): confirm oversight features that actually exist in the Renatus build template (approval steps, audit logs, override), or leave this sentence out. */}
-          <p>
-            {AI_DECISIONS.oversight} <TodoMark>{AI_DECISIONS.oversightTodo}</TodoMark>
+            {AI_DECISIONS.clientIntro}{' '}
+            {/* TODO(shaun): publish the next sentence only once the decision register is a standard deliverable. */}
+            <TodoMark>{AI_DECISIONS.clientRegisterTodo}</TodoMark>
+            {' '}
+            {AI_DECISIONS.clientSummary} {AI_DECISIONS.clientPolicy}
           </p>
 
           <h3>{AI_DECISIONS.questionsHeading}</h3>

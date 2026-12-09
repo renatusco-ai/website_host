@@ -9,58 +9,49 @@ export const DISAMBIGUATION =
 export const AI_DECISIONS_ANCHOR = 'ai-and-automated-decisions';
 
 /**
- * Plain-English note on AI and automated decisions.
- * Unconfirmed lines are TodoMark text, not facts.
- * This note is best practice. It is not a legal requirement for Renatus.
+ * Privacy-page copy for AI and automated decisions.
+ * Wording follows the legal review. Unconfirmed lines are TodoMark text.
  */
 export const AI_DECISIONS = {
   heading: 'How we use AI and automated decisions',
   intro:
-    'We want you to know where AI and automated tools are used, both in how Renatus runs and in the systems we build for clients.',
+    'This page explains where Renatus uses AI and automated tools, and how we approach systems we build for clients.',
+  lastReviewedTodo: 'date',
   leadAddition: 'It also explains where we use AI.',
   trustHeading: 'AI and automated decisions',
   trustLead:
     'How we use AI, and how the systems we build for clients handle automated decisions, is explained on our privacy page.',
   trustLink: 'Read how we use AI and automated decisions',
   enquiryHeading: 'When you send us an enquiry',
-  enquiryChoiceTodo: 'confirm which is true, then keep one paragraph',
+  enquiryChoiceTodo: 'keep ONE paragraph, after checking how enquiries are really handled today.',
   enquiryOptionA:
-    'People at Renatus read and reply to your enquiry. We do not use a computer program to score, rank or decide anything about you based on it.',
-  enquiryToolTodo: 'kind of tool, e.g. an AI assistant',
-  enquiryDoesTodo: 'what it does, e.g. summarise or sort enquiries',
-  enquiryFieldsTodo: 'which fields from What we collect',
-  enquiryPersonSentence: 'A person at Renatus makes the decision about whether and how to reply.',
-  enquiryPersonTodo: 'confirm the last sentence is true in practice.',
+    'People at Renatus read and reply to your enquiry. We do not use AI to score or rank it.',
+  enquiryToolTodo: 'kind of tool',
+  enquiryDoesTodo: 'what it does',
+  enquiryFieldsTodo: 'which fields',
+  enquiryPersonSentence: 'A person at Renatus decides whether and how to reply.',
+  enquiryPersonTodo: 'delete this sentence unless it is true in practice.',
   ownWorkHeading: 'How we use AI in our own work',
-  ownWorkToolsTodo:
-    'list the kinds of AI tools actually used, e.g. drafting, research, coding, internal assistants',
-  personalInfoTodo: 'confirm policy on personal information in AI tools, keep one',
-  personalInfoOption1:
-    'We do not enter personal information from enquiries or from client systems into public AI tools.',
-  personalInfoOption2Todo:
-    'describe what is actually done and which providers, with country if known',
-  noDecisions:
-    "We do not use AI to make decisions about people's access to services, pricing, employment or credit.",
-  noDecisionsTodo: 'confirm, including hiring or contractor screening; delete if not accurate',
+  ownWorkToolsTodo: 'list only kinds of tools actually used.',
+  ownWorkRuleTodo:
+    'keep only a sentence that is true and written down as a rule. Example: "Our rule is not to enter personal information from enquiries or client systems into public AI tools."',
+  outreachHeading: 'Businesses we contact',
+  outreachPublishTodo: 'publish this section only if outreach happens; adjust to the real sources.',
+  outreachSourcesTodo: 'public sources and, if true, commercial data providers',
+  outreachAiTodo: 'use AI to help prioritise which businesses to contact / delete if not true',
+  outreachBodyAfter:
+    'A person decides whether to contact anyone. If you would like us to stop contacting you, or to delete your details, email',
   clientHeading: 'Systems we build for clients',
   clientIntro:
-    "When we build a system for a client, the client is the business that decides how it is used and is responsible for its customers' and staff members' information. Where a system we build makes or helps make decisions about people, we aim to tell the client in plain terms:",
-  clientBullets: [
-    'what kinds of personal information the system uses;',
-    'which kinds of decisions it makes by itself, and which kinds it only informs or recommends;',
-    'where a person at the client stays in charge, and how a decision can be reviewed or overridden.',
-  ],
-  clientPolicy: 'The client can then describe this in its own privacy policy.',
-  clientPolicyTodo:
-    'confirm this is current or committed practice; do not describe a process that does not exist',
-  oversight:
-    "Human review does not on its own remove a client's duty to be open about automated decisions. We design for real oversight, not a rubber stamp.",
-  oversightTodo:
-    'confirm oversight features that actually exist in the Renatus build template (approval steps, audit logs, override), or leave this sentence out',
-  questionsHeading: 'Questions, or a request to talk to a person',
+    "In most projects, the client decides how the system is used and how it handles its own customers' and staff members' information, under our contract with them.",
+  clientRegisterTodo: 'publish the next sentence only once the decision register is a standard deliverable.',
+  clientSummary:
+    'Where a system we build makes or helps make decisions about people, we give the client a written summary of the kinds of personal information it uses, which kinds of decisions it makes by itself, which kinds it only informs, and where a person can review or override.',
+  clientPolicy: 'The client can use this in its own privacy policy.',
+  questionsHeading: 'Questions about a decision',
   questionsBeforeEmail:
-    'If you have a question about how a Renatus-built system was used to make a decision about you, ask the business you dealt with first, because it is responsible for that decision. You can also contact us at',
-  questionsAfterEmail: 'and we will point you to the right business and help where we can.',
+    'If you have a question about how a Renatus-built system was used in a decision about you, ask the business you dealt with first, because it is responsible for that decision. You can also contact us at',
+  questionsAfterEmail: 'and we will point you to the right business.',
 };
 
 // TODO(shaun): paste the Google Calendar appointment-schedule URL. Leave this empty until the link exists.
