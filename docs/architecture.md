@@ -45,6 +45,7 @@ flowchart LR
 | `/workshops` | `src/pages/Workshops.jsx` | [workshops.md](./pages/workshops.md) |
 | `/about` | `src/pages/About.jsx` | [about.md](./pages/about.md) |
 | `/contact` | `src/pages/Contact.jsx` | [contact.md](./pages/contact.md) |
+| `/privacy`, `/terms`, `/data-deletion` | `src/pages/Legal.jsx` | [legal.md](./pages/legal.md) |
 | `/work` | Redirect → `/portfolio` | — |
 
 ## Page graph

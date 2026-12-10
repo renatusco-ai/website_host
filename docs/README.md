@@ -24,6 +24,7 @@
 | `/portfolio/lockeroom` | `src/pages/LockeroomCaseStudy.jsx` | [pages/lockeroom.md](./pages/lockeroom.md) |
 | `/workshops` | `src/pages/Workshops.jsx` | [pages/workshops.md](./pages/workshops.md) |
 | `/contact` | `src/pages/Contact.jsx` | [pages/contact.md](./pages/contact.md) |
+| `/privacy`, `/terms`, `/data-deletion` | `src/pages/Legal.jsx` | [pages/legal.md](./pages/legal.md) |
 | `/about` | Redirect → `/workshops` | (removed) |
 
 Routes are registered in `src/App.jsx`. All pages render inside `src/components/Layout.jsx` (Navbar + Footer).

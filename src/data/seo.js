@@ -49,6 +49,24 @@ export const PAGES = [
     description:
       'Tell us what is slow, manual or expensive. A free 15-minute conversation and an honest read on whether custom software or automation will help.',
   },
+  {
+    path: '/privacy',
+    title: 'Privacy Policy | Renatus',
+    description:
+      'How Renatus collects, uses, shares and deletes personal information, including data from connected Instagram, Messenger and WhatsApp accounts.',
+  },
+  {
+    path: '/terms',
+    title: 'Terms of Service | Renatus',
+    description:
+      'The terms for using renatusco.com and the integrations Renatus runs for businesses, including Instagram, Messenger and WhatsApp.',
+  },
+  {
+    path: '/data-deletion',
+    title: 'Data Deletion | Renatus',
+    description:
+      'How to disconnect Renatus from Instagram, Facebook or WhatsApp, and how to ask us to delete your data.',
+  },
 ];
 
 export const PAGE_BY_PATH = Object.fromEntries(PAGES.map((page) => [page.path, page]));

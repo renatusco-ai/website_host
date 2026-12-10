@@ -53,6 +53,11 @@ export default function Footer() {
           <p>
             &copy; {new Date().getFullYear()} Renatus. All rights reserved.
           </p>
+          <p className="site-footer__legal">
+            <Link to="/privacy">Privacy</Link>
+            <Link to="/terms">Terms</Link>
+            <Link to="/data-deletion">Data deletion</Link>
+          </p>
           <p>
             Understand AI. Then put it to work.
           </p>

@@ -12,6 +12,10 @@
 
 **Blocked on:** Cloudflare / Resend DNS for `renatusco.com`
 
+## 10 Dec 2026: legal pages for the Meta app
+
+`/privacy`, `/terms` and `/data-deletion` added for Renatus's Meta app (Instagram, Messenger, WhatsApp). Copy in `src/data/legal.js`; ABN, address, phone and the AI provider still show "To be confirmed". See [legal.md](./pages/legal.md).
+
 ## Where we are
 
 The story-led visual redesign is on `main`. Enquiry form no longer opens Gmail.

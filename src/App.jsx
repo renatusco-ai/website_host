@@ -16,6 +16,7 @@ import LockeroomCaseStudy from './pages/LockeroomCaseStudy';
 import WhyCustom from './pages/WhyCustom';
 import About from './pages/About';
 import AppStoreIntake from './pages/AppStoreIntake';
+import Legal from './pages/Legal';
 
 const RenatusStep2Intake = lazy(() => import('./pages/RenatusStep2Intake'));
 
@@ -52,6 +53,9 @@ export default function App() {
         <Route path="/work" element={<Navigate to="/portfolio" replace />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/privacy" element={<Legal />} />
+        <Route path="/terms" element={<Legal />} />
+        <Route path="/data-deletion" element={<Legal />} />
       </Route>
       <Route
         path="/app-store-intake"
