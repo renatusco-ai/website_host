@@ -30,7 +30,7 @@ Layout: `Layout` (Navbar + Footer). Linked from the footer base row. In `src/dat
 
 ## Still to confirm before Meta App Review
 
-- ABN, registered address and business phone (`COMPANY`), exactly as on ASIC.
+- ABN (`COMPANY`). Address and phone came from Shaun on 10 Dec; check the street and postcode read exactly as on ASIC.
 - The AI model provider and where it processes data.
 - The "In your Renatus app: Settings, then Connected accounts" step on `/data-deletion` describes the connect screen that is not built yet. Build it, or change the step, before submitting.
 - A lawyer's read of `/terms`.

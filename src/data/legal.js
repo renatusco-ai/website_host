@@ -13,8 +13,8 @@ export const TO_CONFIRM = 'To be confirmed';
 export const COMPANY = {
   legalName: 'Renatus Pty Ltd',
   abn: TO_CONFIRM,
-  address: TO_CONFIRM,
-  phone: TO_CONFIRM,
+  address: '14 Larnock Avenue, Pymble NSW 2073',
+  phone: '0418 267 573',
   email: CONTACT_EMAIL,
   website: 'https://www.renatusco.com',
 };
