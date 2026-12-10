@@ -30,7 +30,9 @@ Layout: `Layout` (Navbar + Footer). Linked from the footer base row. In `src/dat
 
 ## Still to confirm before Meta App Review
 
-- ABN (`COMPANY`). Address and phone came from Shaun on 10 Dec; check the street and postcode read exactly as on ASIC.
+Company details are confirmed (Shaun, 10 Dec 2026): Renatus Pty Ltd, ABN 66 665 657 349, 14 Larnock Avenue, Pymble NSW 2073, 0418 267 573.
+
+
 - The AI model provider and where it processes data.
 - The "In your Renatus app: Settings, then Connected accounts" step on `/data-deletion` describes the connect screen that is not built yet. Build it, or change the step, before submitting.
 - A lawyer's read of `/terms`.
