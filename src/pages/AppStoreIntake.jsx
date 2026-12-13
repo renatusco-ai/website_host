@@ -21,6 +21,16 @@ const HELP = 'text-sm/5 text-[#4b5060]';
 const ERROR = 'text-sm/5 text-[#a42b2b]';
 const KICKOFF = 'On the kickoff call, we’ll discuss how your app will use personal information and any health or fitness features you have in mind.';
 
+/** The one-time form link token from Renatus OS (?invite=), if the client came through one. */
+function readInvite() {
+  try {
+    const token = new URLSearchParams(window.location.search).get('invite') || '';
+    return /^[A-Za-z0-9_-]{32,128}$/.test(token) ? token : '';
+  } catch {
+    return '';
+  }
+}
+
 function readDraft() {
   try {
     return restoreIntakeDraft(window.localStorage.getItem(STORAGE_KEY));
@@ -79,6 +89,7 @@ export default function AppStoreIntake() {
   const [answers, setAnswers] = useState(initial?.answers || DEFAULT_ANSWERS);
   const [assets, setAssets] = useState(initial?.assets || []);
   const [sendClientCopy, setSendClientCopy] = useState(initial?.sendClientCopy ?? true);
+  const [invite, setInvite] = useState(() => readInvite() || initial?.invite || '');
   const [honeypot, setHoneypot] = useState('');
   const [fieldErrors, setFieldErrors] = useState({});
   const [submitError, setSubmitError] = useState('');
@@ -108,12 +119,13 @@ export default function AppStoreIntake() {
           answers,
           assets,
           sendClientCopy,
+          invite,
         }));
       }
     } catch {
       // Intake still works when browser storage is unavailable.
     }
-  }, [answers, assets, hasDraft, reference, sendClientCopy, sessionId]);
+  }, [answers, assets, hasDraft, invite, reference, sendClientCopy, sessionId]);
 
   useEffect(() => {
     if (reference) heading.current?.focus();
@@ -145,6 +157,8 @@ export default function AppStoreIntake() {
     setAnswers(DEFAULT_ANSWERS);
     setAssets([]);
     setSendClientCopy(true);
+    // A used link stays used; an unsent draft keeps its link.
+    if (reference) setInvite('');
     setHoneypot('');
     setFieldErrors({});
     setSubmitError('');
@@ -251,6 +265,7 @@ export default function AppStoreIntake() {
         assets: assets.map(({ path, name }) => ({ path, name })),
         sendClientCopy,
         website: honeypot,
+        invite: invite || undefined,
       });
       if (!data.ok || !data.id) throw new Error('Could not confirm your submission. Please try again.');
       setReference(data.id);
