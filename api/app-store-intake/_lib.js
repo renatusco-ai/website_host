@@ -225,6 +225,18 @@ export function validateUploadUrlRequest(body) {
   return { data: { sessionId, filename, mimeType, sizeBytes, objectName } };
 }
 
+const INVITE_TOKEN_RE = /^[A-Za-z0-9_-]{32,128}$/;
+
+/**
+ * The one-time form link token from ?invite=. Optional: anything that is not
+ * a plausible token is dropped (null), never an error, so a mangled link
+ * cannot block a submission. Renatus OS checks the token itself.
+ */
+export function cleanInviteToken(value) {
+  const token = String(value ?? '').trim();
+  return INVITE_TOKEN_RE.test(token) ? token : null;
+}
+
 function trimmed(val) {
   return String(val ?? '').trim();
 }
@@ -280,6 +292,7 @@ export function validateIntakePayload(body) {
       data: {
         sessionId,
         submissionVersion,
+        invite: cleanInviteToken(body.invite),
         answers: { ...answers, sendClientCopy },
         claimedAssets: assets.claimedAssets,
         sendClientCopy,
@@ -493,6 +506,7 @@ export function validateIntakePayload(body) {
     data: {
       sessionId,
       submissionVersion,
+      invite: cleanInviteToken(body.invite),
       sendClientCopy,
       claimedAssets: assets.claimedAssets,
       answers: {
@@ -1105,9 +1119,14 @@ export function buildShaunEmail(record, signedAssets = []) {
     )
     .join('');
 
+  const linkLine = record.linkedClientId
+    ? `Linked to Renatus OS client ${record.linkedClientId} through a form link.`
+    : 'Not linked to a client (no form link, or the link had expired or was used). Match it by hand.';
+
   const html = `
     <div style="font-family:system-ui,-apple-system,sans-serif;color:#126656;max-width:720px;">
       <h2>iOS App Store Intake — ${escapeHtml(a.brandName)} (${escapeHtml(a.appName)})</h2>
+      <p>${escapeHtml(linkLine)}</p>
       <h3>${escapeHtml(summaryTitle)}</h3>
       ${quickIntake ? `<p>${nextSteps}</p>` : ''}
       ${gapRowsHtml ? `<table style="border-collapse:collapse;width:100%;margin-bottom:20px;">${gapRowsHtml}</table>` : ''}
@@ -1121,6 +1140,7 @@ export function buildShaunEmail(record, signedAssets = []) {
   const text = [
     `iOS App Store Intake — ${a.brandName} (${a.appName})`,
     `Record ID: ${id}`,
+    linkLine,
     '',
     summaryTitle,
     ...(quickIntake ? [nextSteps] : []),
