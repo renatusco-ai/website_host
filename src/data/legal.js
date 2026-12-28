@@ -19,7 +19,7 @@ export const COMPANY = {
   website: 'https://www.renatusco.com',
 };
 
-export const LEGAL_UPDATED = '10 December 2026';
+export const LEGAL_UPDATED = '28 December 2026';
 
 const who = `${COMPANY.legalName} (ABN ${COMPANY.abn}), trading as Renatus`;
 
@@ -95,7 +95,7 @@ export const LEGAL_PAGES = {
         heading: 'Data from Meta',
         blocks: [
           'Information we receive through Meta\'s platforms is used only to provide the messaging features the connected business asked for, in line with Meta\'s Platform Terms. We do not sell it, pass it to data brokers or use it for advertising.',
-          'When a business disconnects its account, or asks us to delete its data, we delete the tokens straight away and the messages and account details within 30 days. See our data deletion page.',
+          'When a business disconnects its account, we delete its access tokens straight away and stop receiving new messages. We keep the earlier messages so the business can still read its history. When the business asks us to delete its data, we delete the messages and account details within 30 days. See our data deletion page.',
         ],
       },
       {
@@ -105,7 +105,7 @@ export const LEGAL_PAGES = {
             list: [
               'Enquiries: up to 2 years after our last contact with you.',
               'Client project records: for as long as we work together, then as long as tax and business record laws require.',
-              'Messages from connected accounts: for as long as the account is connected, and no longer than 12 months, unless the business asks us to keep them longer.',
+              'Messages from connected accounts: until the business asks us to delete them, including after it disconnects the account. If you messaged the business, you can ask us to delete your messages at any time.',
               'Access tokens: until they expire or the account is disconnected.',
             ],
           },
@@ -221,7 +221,7 @@ export const LEGAL_PAGES = {
               'WhatsApp Business: in Meta Business Suite, Settings, then Integrations, remove Renatus.',
             ],
           },
-          'When an account is disconnected, we delete its access tokens straight away and its messages and account details within 30 days.',
+          'When an account is disconnected, we delete its access tokens straight away. Disconnecting does not delete earlier messages: we keep them so the business can still read its history. To have them deleted, ask us as described below.',
         ],
       },
       {
