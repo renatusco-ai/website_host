@@ -24,7 +24,8 @@ Layout: `Layout` (Navbar + Footer). Linked from the footer base row. In `src/dat
 ## Decisions (10 Dec 2026, Lark)
 
 - One template for all three pages, copy in a data file, matching the rest of the site.
-- Retention set as drafts for Shaun to confirm: enquiries 2 years after last contact; connected-account messages while connected and at most 12 months; tokens until expiry or disconnect; deletion within 30 days of a disconnect or request.
+- Retention set as drafts for Shaun to confirm: enquiries 2 years after last contact; tokens until expiry or disconnect; deletion within 30 days of a request.
+- Connected-account messages are kept until the business (or the person who messaged it) asks us to delete them, also after a disconnect (Shaun, 28 Dec 2026). Before that the pages said 12 months at most, and deletion within 30 days of a disconnect. Renatus OS does the same: `docs/pages/admin.md`, Meta connect.
 - The AI model provider for replies is left as "To be confirmed" until it is chosen. It must be named before AI replies go live for any client.
 - No advertising or analytics cookies are claimed because the site loads none. Add a section if that changes.
 
