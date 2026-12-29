@@ -120,6 +120,7 @@ export function restoreIntakeDraft(raw) {
       answers,
       assets: [...assets.values()],
       sendClientCopy: typeof saved.sendClientCopy === 'boolean' ? saved.sendClientCopy : true,
+      invite: typeof saved.invite === 'string' && /^[A-Za-z0-9_-]{32,128}$/.test(saved.invite) ? saved.invite : '',
     };
   } catch {
     return null;

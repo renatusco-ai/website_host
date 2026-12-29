@@ -27,6 +27,26 @@ function duplicateResponse(record, legacyRequest) {
   return response;
 }
 
+function insertSubmission(supabase, row) {
+  return supabase.from(INTAKE_NAMES.submissions).insert(row).select('id, created_at').single();
+}
+
+function isMissingColumn(error) {
+  return error?.code === 'PGRST204' || error?.code === '42703';
+}
+
+/** The invite's id and client while the link is unused and unexpired, else null. */
+async function verifyInvite(supabase, token) {
+  const { data, error } = await supabase.rpc('verify_client_intake_invite', { p_token: token });
+  if (error) {
+    console.error('[intake] invite verify error:', error.message);
+    return null;
+  }
+  const match = Array.isArray(data) ? data[0] : data;
+  if (!match?.invite_id || !match?.client_id || match.form !== 'app_store') return null;
+  return { inviteId: match.invite_id, clientId: match.client_id };
+}
+
 export async function handleSubmitIntake(req, res, env = process.env) {
   if (req.method === 'OPTIONS') {
     res.status(204).end();
@@ -72,7 +92,7 @@ export async function handleSubmitIntake(req, res, env = process.env) {
     return;
   }
 
-  const { sessionId, submissionVersion, answers, claimedAssets, sendClientCopy } = parsed.data;
+  const { sessionId, submissionVersion, answers, claimedAssets, sendClientCopy, invite } = parsed.data;
   const legacyRequest = submissionVersion === LEGACY_INTAKE_VERSION;
 
   // Idempotency check: return existing submission without re-sending emails
@@ -151,26 +171,36 @@ export async function handleSubmitIntake(req, res, env = process.env) {
     ? computeReadinessGaps(answers, verifiedAssets)
     : computeBrandFollowUps(answers, verifiedAssets);
 
-  const { data: inserted, error: insertErr } = await supabase
-    .from(INTAKE_NAMES.submissions)
-    .insert({
-      session_id: sessionId,
-      submission_version: submissionVersion,
-      brand_name: answers.brandName,
-      legal_name: answers.legalName,
-      contact_name: answers.contactName,
-      contact_email: answers.contactEmail,
-      contact_phone: answers.contactPhone,
-      website_url: answers.websiteUrl,
-      app_name: answers.appName,
-      publishing_account: answers.publishingAccount ?? null,
-      answers,
-      assets: verifiedAssets.map(({ bucket, ...asset }) => asset),
-      gaps,
-      client_ip_hash: ipHash,
-    })
-    .select('id, created_at')
-    .single();
+  // A form link from Renatus OS ties the submission to a client. The client id
+  // comes only from the invite row, never from the browser. A bad, used or
+  // expired link never blocks the submission: it is saved unlinked.
+  const link = invite ? await verifyInvite(supabase, invite) : null;
+
+  const row = {
+    session_id: sessionId,
+    submission_version: submissionVersion,
+    brand_name: answers.brandName,
+    legal_name: answers.legalName,
+    contact_name: answers.contactName,
+    contact_email: answers.contactEmail,
+    contact_phone: answers.contactPhone,
+    website_url: answers.websiteUrl,
+    app_name: answers.appName,
+    publishing_account: answers.publishingAccount ?? null,
+    answers,
+    assets: verifiedAssets.map(({ bucket, ...asset }) => asset),
+    gaps,
+    client_ip_hash: ipHash,
+  };
+  let { data: inserted, error: insertErr } = await insertSubmission(
+    supabase,
+    link ? { ...row, invite_id: link.inviteId, client_id: link.clientId } : row,
+  );
+  // invite_id and client_id arrive with Renatus OS migration 20261213_03.
+  // Until it is applied, save the row without them rather than fail.
+  if (link && isMissingColumn(insertErr)) {
+    ({ data: inserted, error: insertErr } = await insertSubmission(supabase, row));
+  }
 
   // Race-safe idempotency: catch concurrent unique violation (23505)
   if (insertErr?.code === '23505') {
@@ -196,6 +226,11 @@ export async function handleSubmitIntake(req, res, env = process.env) {
     return;
   }
 
+  if (link) {
+    const { error: redeemErr } = await supabase.rpc('redeem_client_intake_invite', { p_token: invite });
+    if (redeemErr) console.error('[intake] invite redeem error:', redeemErr.message);
+  }
+
   // Post-insert failures (signed URLs or Resend) must NOT lose client confirmation
   let emailDelivered = false;
   try {
@@ -218,6 +253,7 @@ export async function handleSubmitIntake(req, res, env = process.env) {
         gaps,
         sendClientCopy,
         clientReceiptAllowed,
+        linkedClientId: link?.clientId ?? null,
       },
       signedAssets,
       env,
@@ -229,6 +265,7 @@ export async function handleSubmitIntake(req, res, env = process.env) {
   }
 
   const response = { ok: true, id: inserted.id, emailDelivered };
+  if (invite) response.linked = Boolean(link);
   if (legacyRequest) response.gaps = gaps;
   res.status(200).json(response);
 }
